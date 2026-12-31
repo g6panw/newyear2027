@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>สคริปต์พิธีกรงานปีใหม่ครอบครัว 2027 (น้องพรีม &amp; น้องเกรซ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --text: #1f242d;
+      --muted: #5e6673;
+      --border: #e5e0d8;
+      --accent: #b83b32;
+      --accent-soft: #fdf0ef;
+      --gold: #a67c2e;
+      --gold-soft: #fbf5e8;
+      --preem: #1d5c96;
+      --preem-bg: #eef5fc;
+      --grace: #b03a5b;
+      --grace-bg: #fceff3;
+      --both: #7a4c0b;
+      --both-bg: #fdf6e3;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark-mode {
+      --bg: #12151a;
+      --surface: #1c2128;
+      --text: #f0f2f5;
+      --muted: #a0aab6;
+      --border: #2f3640;
+      --accent: #e86f66;
+      --accent-soft: #311d1c;
+      --gold: #e0b45c;
+      --gold-soft: #2c2516;
+      --preem: #73b7f5;
+      --preem-bg: #152536;
+      --grace: #f08aa8;
+      --grace-bg: #311a23;
+      --both: #f2c96b;
+      --both-bg: #2e2512;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 132px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: calc(18px * var(--font-scale));
+      padding-bottom: 64px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Sticky Header & Jump Navigation */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      max-width: 900px;
+      margin: 0 auto;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 16px 10px;
+      max-width: 900px;
+      margin: 0 auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-chip {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .nav-chip:hover,
+    .nav-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #9e2a2b 0%, #c84b31 60%, #d9822b 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.55em;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .hero .subtitle {
+      font-size: 1em;
+      opacity: 0.95;
+      margin: 0 0 14px;
+      font-weight: 500;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .legend-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .legend-pill.preem { color: #1d5c96; }
+    .legend-pill.grace { color: #b03a5b; }
+    .legend-pill.both  { color: #7a4c0b; }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .time-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.82em;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(184, 59, 50, 0.25);
+    }
+
+    .card-title {
+      margin: 6px 0 0;
+      font-size: 1.28em;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      width: 100%;
+    }
+
+    .prize-tag {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(166, 124, 46, 0.3);
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    /* Script Lines */
+    .line {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border-left: 5px solid transparent;
+      font-size: 1.05em;
+    }
+
+    .line:last-child {
+      margin-bottom: 0;
+    }
+
+    .line.preem {
+      background: var(--preem-bg);
+      border-left-color: var(--preem);
+    }
+
+    .line.grace {
+      background: var(--grace-bg);
+      border-left-color: var(--grace);
+    }
+
+    .line.both {
+      background: var(--both-bg);
+      border-left-color: var(--both);
+      font-weight: 600;
+    }
+
+    .speaker {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.9em;
+      margin-right: 6px;
+    }
+
+    .line.preem .speaker { color: var(--preem); }
+    .line.grace .speaker { color: var(--grace); }
+    .line.both  .speaker { color: var(--both); }
+
+    /* Direction / Stage Note */
+    .stage-note {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.92em;
+      font-weight: 500;
+    }
+
+    /* Editable Show Boxes */
+    .show-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .show-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(166, 124, 46, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .show-box strong {
+      color: var(--gold);
+      font-size: 0.95em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .show-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.95em;
+    }
+
+    /* Callout box for filler lines */
+    .callout {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.95em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .callout ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .callout li {
+      margin-bottom: 6px;
+      font-size: 0.98em;
+    }
+
+    /* Schedule Table */
+    .schedule-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sched-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      align-items: center;
+      font-size: 0.95em;
+    }
+
+    .sched-row:active {
+      background: var(--accent-soft);
+    }
+
+    .sched-time {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.9em;
+    }
+
+    .sched-desc {
+      font-weight: 600;
+    }
+
+    .sched-sub {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.85em;
+    }
+
+    /* Countdown highlight */
+    .countdown-box {
+      text-align: center;
+      background: linear-gradient(135deg, #9e2a2b 0%, #c84b31 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 14px;
+      margin: 14px 0;
+    }
+
+    .countdown-box .big {
+      font-size: 1.5em;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .back-top {
+      display: block;
+      text-align: center;
+      margin: 22px auto 0;
+      padding: 12px 24px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      width: fit-content;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 1.85em; }
+      .line { padding: 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <header class="top-bar">
+    <div class="top-header-row">
+      <div class="brand">🎉 สคริปต์ปีใหม่ 2027 (พรีม &amp; เกรซ)</div>
+      <div class="controls">
+        <button class="ctrl-btn" id="fontDown" title="ลดขนาดตัวอักษร">A-</button>
+        <button class="ctrl-btn" id="fontUp" title="เพิ่มขนาดตัวอักษร">A+</button>
+        <button class="ctrl-btn" id="darkToggle" title="สลับโหมดมืด/สว่าง">🌙</button>
+      </div>
+    </div>
+    <nav class="nav-scroll" aria-label="เมนูข้ามช่วง">
+      <a class="nav-chip" href="#schedule">ตารางรวม</a>
+      <a class="nav-chip" href="#sec-1">1. เปิดงาน</a>
+      <a class="nav-chip" href="#sec-2">2. โชว์เด็ก 3 ชุด</a>
+      <a class="nav-chip" href="#sec-3">3. อาม่า #1</a>
+      <a class="nav-chip" href="#sec-4">4. เกม &amp; คาราโอเกะ</a>
+      <a class="nav-chip" href="#sec-5">5. แลกของขวัญ</a>
+      <a class="nav-chip" href="#sec-6">6. อาม่า #2</a>
+      <a class="nav-chip" href="#sec-7">7. คาราโอเกะ &amp; อาม่า #3</a>
+      <a class="nav-chip" href="#sec-8">8. อาม่า #4 &amp; ขอบคุณ</a>
+      <a class="nav-chip" href="#sec-9">9. เคาน์ดาวน์</a>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>สคริปต์พิธีกรงานปีใหม่ครอบครัว 2027</h1>
+      <p class="subtitle">พิธีกรคู่: น้องพรีม &amp; น้องเกรซ &nbsp;|&nbsp; ผู้ร่วมงาน ~50 คน &nbsp;|&nbsp; รางวัลใหญ่จากอาม่า 10 รางวัล (4 รอบ)</p>
+      <div class="legend">
+        <span class="legend-pill preem">💙 พรีม</span>
+        <span class="legend-pill grace">💗 เกรซ</span>
+        <span class="legend-pill both">⭐ พูดพร้อมกัน</span>
+      </div>
+    </section>
+
+    <!-- Schedule Summary -->
+    <section class="card" id="schedule">
+      <div class="card-header">
+        <span class="time-badge">ภาพรวมคิวงาน (แตะเพื่อข้ามไปดูสคริปต์)</span>
+        <h2 class="card-title">ตารางกิจกรรมบนเวที 18:00 น. – 00:15 น.+</h2>
+      </div>
+      <div class="schedule-grid">
+        <a class="sched-row" href="#sec-1">
+          <div class="sched-time">18:00–19:00</div>
+          <div class="sched-desc">ลงทะเบียน &amp; กล่าวเปิดงาน <span class="sched-sub">เขียนชื่อใส่โหลสลาก • รับประทานอาหารเย็น</span></div>
+        </a>
+        <a class="sched-row" href="#sec-2">
+          <div class="sched-time">19:00–19:20</div>
+          <div class="sched-desc">การแสดงของเด็กๆ (3 โชว์) <span class="sched-sub">เปิดเวทีเรียกเสียงปรบมือ</span></div>
+        </a>
+        <a class="sched-row" href="#sec-3">
+          <div class="sched-time">19:20–19:35</div>
+          <div class="sched-desc">จับของขวัญจากอาม่า รอบที่ 1 (2 รางวัล) <span class="sched-sub">อันดับ 9–10 • โหลใส + คำใบ้</span></div>
+        </a>
+        <a class="sched-row" href="#sec-4">
+          <div class="sched-time">19:35–20:15</div>
+          <div class="sched-desc">เล่นเกมสนุกๆ &amp; คาราโอเกะ <span class="sched-sub">รอบที่ 1–2 แทรกสลับไปเรื่อยๆ</span></div>
+        </a>
+        <a class="sched-row" href="#sec-5">
+          <div class="sched-time">20:15–21:00</div>
+          <div class="sched-desc">กิจกรรมแลกของขวัญ 🎁 <span class="sched-sub">จับฉลากสลับของขวัญ</span></div>
+        </a>
+        <a class="sched-row" href="#sec-6">
+          <div class="sched-time">21:00–21:20</div>
+          <div class="sched-desc">จับของขวัญจากอาม่า รอบที่ 2 (3 รางวัล) <span class="sched-sub">อันดับ 6–8 • ผู้โชคดีรอบก่อนช่วยจับ</span></div>
+        </a>
+        <a class="sched-row" href="#sec-7">
+          <div class="sched-time">21:20–22:30</div>
+          <div class="sched-desc">คาราโอเกะ &amp; จับของขวัญจากอาม่า รอบที่ 3 (3 รางวัล) <span class="sched-sub">อันดับ 3–5 • วงล้อสุ่มชื่อบนหน้าจอ (22:15 น.)</span></div>
+        </a>
+        <a class="sched-row" href="#sec-8">
+          <div class="sched-time">22:30–23:55</div>
+          <div class="sched-desc">คาราโอเกะจัดเต็ม &amp; อาม่า รอบที่ 4 (2 รางวัลสุดท้าย) ❤️ <span class="sched-sub">รางวัลที่ 2 และ 1 (23:40 น.) • ขอบคุณอาม่า &amp; ถ่ายรูปรวม</span></div>
+        </a>
+        <a class="sched-row" href="#sec-9">
+          <div class="sched-time">23:55–00:15+</div>
+          <div class="sched-desc">อวยพร &amp; เคาน์ดาวน์ปีใหม่ 2570 ✨ <span class="sched-sub">นับถอยหลัง 3-2-1 &amp; คาราโอเกะ Free Jam</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 1 -->
+    <section class="card" id="sec-1">
+      <div class="card-header">
+        <span class="time-badge">18:30 – 19:00 น.</span>
+        <h2 class="card-title">1. กล่าวเปิดงาน &amp; เริ่มรับประทานอาหาร</h2>
+      </div>
+      <div class="stage-note">📌 18:00–18:30 น.: ลงทะเบียน ถ่ายรูปหน้างาน เปิดเพลงคลอ และให้ทุกคนเขียนชื่อใส่โหลสลาก</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> สวัสดีค่ะทุกคน!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ขอต้อนรับทุกคนเข้าสู่งานส่งท้ายปีเก่า ต้อนรับปีใหม่ 2570 ของครอบครัวเราค่า!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> วันนี้ทุกคนจะได้พบกับพิธีกรคู่สุดพิเศษ นั่นก็คือพรีมค่ะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> และเกรซค่ะ วันนี้เราสองคนจะมาสร้างความสนุกสนานให้กับทุกคนนะคะ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> เกรซรู้ไหมว่าวันนี้เรามีกิจกรรมอะไรบ้าง?</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> แน่นอนค่ะ! เรามีทั้งการแสดงของเด็กๆ 3 โชว์, แลกของขวัญ, ร้องเพลงคาราโอเกะ และที่พลาดไม่ได้เลยก็คือ... จับของขวัญรางวัลใหญ่จากอาม่าถึง 10 รางวัลเลยค่ะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> แล้วเกรซรอคอยกิจกรรมไหนมากที่สุดคะ?</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ก็จับของขวัญจากอาม่าสิคะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> แหม... ใจตรงกันเลยค่ะ!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> วันนี้ขอให้ทุกคนสนุกกันเต็มที่ กินให้อิ่ม หัวเราะให้เยอะ ๆ และร้องเพลงให้สุดเสียงนะคะ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ถ้าทุกคนพร้อมแล้ว ขอเสียงปรบมือดัง ๆ หน่อยค่า!</div>
+      <div class="line both"><span class="speaker">พร้อมกัน:</span> ขอเปิดงานฉลองปีใหม่ของครอบครัวเราอย่างเป็นทางการค่า!</div>
+      <div class="stage-note">🍽 เชิญทุกคนอิ่มอร่อยกับมื้อเย็น</div>
+    </section>
+
+    <!-- Section 2: Kids Show -->
+    <section class="card" id="sec-2">
+      <div class="card-header">
+        <span class="time-badge">19:00 – 19:20 น.</span>
+        <span class="prize-tag">3 โชว์เปิดเวที</span>
+        <h2 class="card-title">2. การแสดงของเด็กๆ ตอนเปิดงาน 🌟</h2>
+      </div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ระหว่างที่ทุกคนกำลังอร่อยกับมื้อเย็น เราขอเปิดเวทีด้วยความสดใสน่ารักจากน้องๆ ในครอบครัวเราค่ะ!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> วันนี้เด็กๆ เตรียมตัวซ้อมกันมาอย่างเต็มที่ถึง 3 โชว์เลยนะคะ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ขอเสียงปรบมือเป็นกำลังใจให้กับนักแสดงตัวน้อยของเราด้วยค่า!</div>
+
+      <div class="show-list">
+        <div class="show-box">
+          <strong>โชว์ที่ 1 (พิมพ์เติมชื่อได้ ข้อมูลจำไว้ในเครื่องอัตโนมัติ)</strong>
+          <input class="show-input" id="show1" type="text" placeholder="ระบุชื่อชุดการแสดง / ชื่อนักแสดงโชว์ที่ 1">
+        </div>
+        <div class="show-box">
+          <strong>โชว์ที่ 2</strong>
+          <input class="show-input" id="show2" type="text" placeholder="ระบุชื่อชุดการแสดง / ชื่อนักแสดงโชว์ที่ 2">
+        </div>
+        <div class="show-box">
+          <strong>โชว์ที่ 3</strong>
+          <input class="show-input" id="show3" type="text" placeholder="ระบุชื่อชุดการแสดง / ชื่อนักแสดงโชว์ที่ 3">
+        </div>
+      </div>
+
+      <div class="line grace"><span class="speaker">เกรซ:</span> ว้าว! เก่งมากๆ เลยค่ะทั้ง 3 โชว์ ขอเสียงปรบมือดังๆ ให้อีกรอบนะคะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> น่ารักขนาดนี้ ปีหน้าต้องจองตัวขึ้นเวทีอีกแล้วนะคะเนี่ย!</div>
+    </section>
+
+    <!-- Section 3: Grandma's Prize Round 1 -->
+    <section class="card" id="sec-3">
+      <div class="card-header">
+        <span class="time-badge">19:20 – 19:35 น.</span>
+        <span class="prize-tag">ของขวัญจากอาม่า รอบที่ 1 (2 รางวัล)</span>
+        <h2 class="card-title">3. จับของขวัญรางวัลใหญ่จากอาม่า รอบที่ 1 ❤️🎁</h2>
+      </div>
+      <div class="line preem"><span class="speaker">พรีม:</span> และตอนนี้ถึงเวลาเปิดหัวความตื่นเต้นที่ทุกคนรอคอยแล้วค่ะ!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> กับการจับ <strong>ของขวัญรางวัลใหญ่จากอาม่า</strong> รอบที่ 1 จำนวน 2 รางวัลค่า!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ขอเสียงปรบมือดังๆ ให้อาม่าผู้ใจดีของเราด้วยนะคะ!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> กติกาง่ายๆ นะคะ ใครถูกเรียกชื่อแล้วไม่อยู่หน้างาน พรีมกับเกรซเรียก 3 ครั้งไม่ขานรับ เราจับใหม่ทันทีค่ะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ถ้าพร้อมแล้ว... ไปลุ้นรางวัลจากอาม่ากันเลยค่า!</div>
+      <div class="stage-note">🎲 วิธีจับ: อันดับ 9–10 • จับสลากจากโหลใส + บอกคำใบ้ทีละอย่างก่อนเฉลยชื่อ • รับของขวัญแล้วอย่าลืมขอบคุณและกอดอาม่านะคะ</div>
+    </section>
+
+    <!-- Section 4: Games & Karaoke -->
+    <section class="card" id="sec-4">
+      <div class="card-header">
+        <span class="time-badge">19:35 – 20:15 น.</span>
+        <h2 class="card-title">4. เล่นเกมสนุกๆ &amp; คาราโอเกะ 🎤</h2>
+      </div>
+      <div class="stage-note">🎮 19:35–20:05 น.: เล่นเกมละลายพฤติกรรม แจกรางวัลย่อย &nbsp;|&nbsp; 🎤 20:05–20:15 น.: คาราโอเกะแทรกสลับ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ถึงเวลาเปิดเวทีสำหรับนักร้องประจำครอบครัวของเราแล้วค่ะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> วันนี้เราจะได้รู้กันแล้วนะคะ ว่าใครคือซูเปอร์สตาร์ประจำครอบครัว!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> กติกาของเราง่ายมากค่ะ ไม่จำเป็นต้องร้องเพราะ...</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ขอแค่ร้องด้วยความมั่นใจ เพราะวันนี้ไม่มีกรรมการตัดคะแนนค่ะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ใครที่ซ้อมร้องเพลงอยู่ในห้องน้ำมาทั้งปี วันนี้ถึงเวลาโชว์ความสามารถแล้วนะคะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ขอเชิญนักร้องท่านแรกขึ้นเวทีได้เลยค่า!</div>
+
+      <div class="callout">
+        <div class="callout-title">💬 ประโยคพูดคั่นระหว่างเพลง (ใช้ได้ทุกรอบคาราโอเกะ)</div>
+        <ul>
+          <li><strong>พรีม:</strong> ขอเสียงปรบมือให้นักร้องของเราด้วยค่ะ!</li>
+          <li><strong>เกรซ:</strong> เพราะขนาดนี้ ปีหน้าต้องจัดคอนเสิร์ตใหญ่แล้วนะคะ</li>
+          <li><strong>พรีม:</strong> ใครอยากร้องเพลงต่อ เตรียมตัวได้เลยค่ะ</li>
+          <li><strong>เกรซ:</strong> วันนี้ไมค์เปิดให้ทุกคน แต่ขอแบ่งกันร้องด้วยนะคะ</li>
+          <li><strong>พรีม:</strong> นักร้องเหนื่อยได้ แต่คนปรบมือห้ามเหนื่อยนะคะ!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 5: Gift Exchange -->
+    <section class="card" id="sec-5">
+      <div class="card-header">
+        <span class="time-badge">20:15 – 21:00 น.</span>
+        <h2 class="card-title">5. กิจกรรมแลกของขวัญปีใหม่ 🎁</h2>
+      </div>
+      <div class="line preem"><span class="speaker">พรีม:</span> มาถึงกิจกรรมที่ทุกคนรอคอยแล้วนะคะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> นั่นก็คือ... การแลกของขวัญปีใหม่ค่ะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ไม่รู้ว่าปีนี้ใครจะได้ของขวัญจากใคร และจะมีของขวัญอะไรเซอร์ไพรส์บ้าง</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> แต่ไม่ว่าจะได้อะไร ขอให้ทุกคนยิ้มและทำหน้าดีใจไว้นะคะ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> เพราะคนซื้อของขวัญกำลังมองอยู่ค่ะ!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ถ้าทุกคนพร้อมแล้ว เรามาเริ่มจับฉลากกันเลยค่ะ</div>
+
+      <div class="callout">
+        <div class="callout-title">💬 ประโยคพูดระหว่างกิจกรรมแลกของขวัญ</div>
+        <ul>
+          <li><strong>พรีม:</strong> ขอเสียงปรบมือให้ผู้โชคดีด้วยค่ะ!</li>
+          <li><strong>เกรซ:</strong> เปิดให้ทุกคนดูหน่อยค่ะ อยากรู้ว่าได้อะไร</li>
+          <li><strong>พรีม:</strong> ขอสัมภาษณ์ความรู้สึกหน่อยค่ะ ถูกใจไหมคะ?</li>
+          <li><strong>เกรซ:</strong> ใครยังไม่ได้ของขวัญ ไม่ต้องตกใจนะคะ ยังไม่จบกิจกรรมค่ะ</li>
+        </ul>
+      </div>
+
+      <div class="stage-note">เมื่อแลกของขวัญครบทุกคน</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> เป็นยังไงบ้างคะ ทุกคนถูกใจกับของขวัญที่ได้รับไหมคะ?</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ขอให้ของขวัญทุกชิ้นเป็นตัวแทนของความรักและความสุขที่เรามอบให้กันนะคะ</div>
+    </section>
+
+    <!-- Section 6: Grandma's Prize Round 2 -->
+    <section class="card" id="sec-6">
+      <div class="card-header">
+        <span class="time-badge">21:00 – 21:20 น.</span>
+        <span class="prize-tag">ของขวัญจากอาม่า รอบที่ 2 (3 รางวัล)</span>
+        <h2 class="card-title">6. จับของขวัญรางวัลใหญ่จากอาม่า รอบที่ 2 ❤️🎁</h2>
+      </div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> แลกของขวัญกันจบแล้ว อย่าเพิ่งลุกไปไหนนะคะ เพราะของขวัญจากอาม่ายังเหลืออีกเพียบค่ะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ใช่แล้วค่ะ มาลุ้นต่อกับของขวัญรางวัลใหญ่จากอาม่า รอบที่ 2 อีก 3 รางวัลกันเลย!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ได้รางวัลแล้ว อย่าลืมขอบคุณและกอดอาม่าด้วยนะคะ!</div>
+      <div class="stage-note">🎲 วิธีจับ: อันดับ 6–8 • เชิญผู้โชคดีรอบก่อนหน้า หรือผู้ใหญ่ในบ้านขึ้นมาช่วยจับสลาก</div>
+    </section>
+
+    <!-- Section 7: Karaoke + Grandma's Prize Round 3 -->
+    <section class="card" id="sec-7">
+      <div class="card-header">
+        <span class="time-badge">21:20 – 22:30 น.</span>
+        <span class="prize-tag">ของขวัญจากอาม่า รอบที่ 3 (3 รางวัล)</span>
+        <h2 class="card-title">7. คาราโอเกะ &amp; จับของขวัญจากอาม่า รอบที่ 3 🎡</h2>
+      </div>
+      <div class="stage-note">🎤 21:20–22:15 น.: คาราโอเกะแทรกสลับต่อเนื่อง &nbsp;|&nbsp; 🎡 22:15 น.: พักคิวร้องเพลงเข้าสู่รอบจับของขวัญจากอาม่า รอบที่ 3</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> พักเบรกเสียงเพลงแป๊บเดียวนะคะ ตอนนี้ขอเชิญทุกคนหันมาที่หน้าจอค่ะ!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ของขวัญจากอาม่ารอบที่ 3 เราใช้ <strong>วงล้อสุ่มชื่อ</strong> ใครอยากให้หยุดที่ชื่อใคร ส่งเสียงเชียร์ดังๆ เลยนะคะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> พร้อมแล้ว... หมุนเลยค่า!</div>
+      <div class="stage-note">🎲 อันดับ 3–5 • ผู้โชคดีออกมารับของขวัญและถ่ายรูปคู่กับอาม่า</div>
+    </section>
+
+    <!-- Section 8: Karaoke + Grandma's Prize Round 4 (Finale + Thank you) -->
+    <section class="card" id="sec-8">
+      <div class="card-header">
+        <span class="time-badge">22:30 – 23:55 น.</span>
+        <span class="prize-tag">รางวัลที่ 2 และ 1 จากอาม่า (Jackpot)</span>
+        <h2 class="card-title">8. คาราโอเกะจัดเต็ม &amp; ของขวัญจากอาม่า รอบสุดท้าย ❤️🏆</h2>
+      </div>
+      <div class="stage-note">🎤 22:30–23:40 น.: คาราโอเกะจัดเต็ม ยิงยาวเพลงฮิต เพลงเต้น &nbsp;|&nbsp; 🏆 23:40 น.: จับของขวัญรางวัลที่ 2 และรางวัลที่ 1 จากอาม่า</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> และแล้วก็มาถึงช่วงที่ลุ้นที่สุดของค่ำคืนนี้แล้วนะคะ!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ของขวัญรางวัลใหญ่จากอาม่า รอบสุดท้าย <strong>รางวัลที่ 2 และรางวัลที่ 1</strong> ส่งท้ายปี 2569!</div>
+      <div class="line both"><span class="speaker">พร้อมกัน:</span> ขอให้โชคเข้าข้างทุกคนค่า!</div>
+      <div class="stage-note">✉️ วิธีจับรางวัลที่ 1: จับชื่อ 5 คนสุดท้ายมายืนหน้าเวที ให้เลือกซองปริศนาคนละ 1 ซองแล้วเปิดพร้อมกันตอนนับ 1–2–3</div>
+
+      <div class="stage-note">เมื่อแจกของขวัญจากอาม่าครบทั้ง 10 รางวัลแล้ว</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ในโอกาสวันปีใหม่นี้ พรีมขอเป็นตัวแทนของลูกหลานทุกคน ขอบคุณอาม่าที่คอยดูแลและมอบความรักให้กับพวกเรามาตลอดค่ะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ขอให้อาม่ามีสุขภาพแข็งแรง มีความสุขมาก ๆ ยิ้มเยอะ ๆ และอยู่ฉลองปีใหม่กับพวกเราไปอีกนาน ๆ นะคะ</div>
+      <div class="line both"><span class="speaker">พร้อมกัน:</span> พวกเรารักอาม่าค่า!</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ขอเชิญทุกคนมาถ่ายรูปร่วมกับอาม่าเป็นที่ระลึกด้วยค่ะ!</div>
+    </section>
+
+    <!-- Section 9: Countdown -->
+    <section class="card" id="sec-9">
+      <div class="card-header">
+        <span class="time-badge">23:55 – 00:15 น.+</span>
+        <h2 class="card-title">9. กล่าวอวยพร &amp; เคาน์ดาวน์ปีใหม่ 2570 ✨</h2>
+      </div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ก่อนจะจบหน้าที่พิธีกรของเราสองคนในวันนี้ พรีมขอขอบคุณทุกคนที่มาร่วมฉลองปีใหม่ด้วยกันนะคะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> วันนี้เราได้ทั้งของขวัญ ความสนุก เสียงหัวเราะ และที่สำคัญคือได้ใช้เวลาดี ๆ ร่วมกันค่ะ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> สิ่งที่ดีที่สุดในวันปีใหม่ อาจไม่ใช่ของขวัญที่เราได้รับ แต่เป็นการที่ครอบครัวของเราได้มาอยู่พร้อมหน้าพร้อมตากันค่ะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ในปีใหม่นี้ เกรซขอให้ทุกคนมีสุขภาพแข็งแรง มีความสุข และสมหวังในทุกเรื่องนะคะ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> ขอให้ผู้ใหญ่ทุกคนทำงานราบรื่น มีเงินเยอะ ๆ ส่วนเด็ก ๆ ก็ขอให้เรียนเก่ง ๆ และมีความสุขค่ะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> ขอให้ครอบครัวของเรารักกันแบบนี้ตลอดไป และได้มาฉลองปีใหม่ด้วยกันทุก ๆ ปีนะคะ</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> สุดท้ายนี้ ขอให้ทุกคนเตรียมตัวพูดพร้อมกันดัง ๆ นะคะ</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> พร้อมหรือยังคะ?</div>
+      <div class="line preem"><span class="speaker">พรีม:</span> สาม!</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> สอง!</div>
+      <div class="line both"><span class="speaker">พร้อมกัน:</span> หนึ่ง!</div>
+
+      <div class="countdown-box">
+        <div class="big">🎉 HAPPY NEW YEAR 2027! 🎉</div>
+        <div style="font-size:1.2em; margin-top:4px; font-weight:700;">สวัสดีปีใหม่ค่าาา!</div>
+      </div>
+
+      <div class="line preem"><span class="speaker">พรีม:</span> วันนี้พรีม...</div>
+      <div class="line grace"><span class="speaker">เกรซ:</span> และเกรซ...</div>
+      <div class="line both"><span class="speaker">พร้อมกัน:</span> ขอบคุณทุกคนมาก ๆ ค่า! 🎉</div>
+      <div class="stage-note">🎤 00:15 น. เป็นต้นไป: คาราโอเกะ Free Jam ร้องเพลงฉลองปีใหม่กันต่อยาวๆ ตามอัธยาศัย</div>
+    </section>
+
+    <a class="back-top" href="#top">↑ กลับไปด้านบนสุด</a>
+  </main>
+
+  <script>
+    // Font size controls
+    let scale = parseFloat(localStorage.getItem('mc_font_scale')) || 1;
+    const applyScale = () => {
+      document.documentElement.style.setProperty('--font-scale', scale.toFixed(2));
+      localStorage.setItem('mc_font_scale', scale.toFixed(2));
+    };
+    applyScale();
+
+    document.getElementById('fontUp').addEventListener('click', () => {
+      if (scale < 1.6) { scale += 0.1; applyScale(); }
+    });
+    document.getElementById('fontDown').addEventListener('click', () => {
+      if (scale > 0.8) { scale -= 0.1; applyScale(); }
+    });
+
+    // Dark mode toggle (great for dim party lighting!)
+    const darkToggle = document.getElementById('darkToggle');
+    if (localStorage.getItem('mc_dark') === '1') {
+      document.body.classList.add('dark-mode');
+      darkToggle.textContent = '☀️';
+    }
+    darkToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark-mode');
+      darkToggle.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('mc_dark', isDark ? '1' : '0');
+    });
+
+    // Persist kids show names in localStorage
+    ['show1', 'show2', 'show3'].forEach(id => {
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem('mc_' + id);
+      if (saved) el.value = saved;
+      el.addEventListener('input', () => {
+        localStorage.setItem('mc_' + id, el.value);
+      });
+    });
+
+    // Highlight active nav chip on scroll
+    const chips = document.querySelectorAll('.nav-chip');
+    const sections = Array.from(chips).map(c => document.querySelector(c.getAttribute('href')));
+    window.addEventListener('scroll', () => {
+      let current = 0;
+      const scrollPos = window.scrollY + 170;
+      sections.forEach((sec, idx) => {
+        if (sec && sec.offsetTop <= scrollPos) current = idx;
+      });
+      chips.forEach((c, idx) => {
+        c.classList.toggle('active', idx === current);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
